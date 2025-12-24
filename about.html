@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Fast Learner's School</title>
+    <style>
+        /* 1. Reset and Base Styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            text-align: center;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 2. Top Section (Header, Marquee, Nav) */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 25px 20px;
+        }
+
+        header p {
+            font-size: 18px;
+            font-style: italic;
+            margin: 0 0 10px 0;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        marquee {
+            background-color: #1abc9c;
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            padding: 15px 0;
+            border-bottom: 1px solid #2c3e50;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        nav ul li {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        nav ul li:hover {
+            transform: scale(1.2);
+        }
+
+        /* 3. Fancy About Section with Background Image */
+        .about-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('library-books.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+
+        .about-box {
+            max-width: 850px;
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            color: white;
+        }
+
+        /* 4. Animations */
+        @keyframes PopUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .about-box h2 {
+            font-size: 45px;
+            margin-top: 0;
+            color: #1abc9c;
+            animation: PopUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .about-box p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+            opacity: 0;
+        }
+
+        /* Staggered entry */
+        .about-box p:nth-of-type(1) { animation: PopUp 1s ease-out 0.4s forwards; }
+        .about-box p:nth-of-type(2) { animation: PopUp 1s ease-out 0.7s forwards; }
+        .about-box p:nth-of-type(3) { animation: PopUp 1s ease-out 1.0s forwards; }
+
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px;
+            font-size: 14px;
+        }
+    </style>
+
+    <script>
+        // Logic to check if user is logged in
+        function checkLogin(event) {
+            if(event) event.preventDefault();
+            
+            // Checks browser memory for login status
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+            if (isLoggedIn === 'true') {
+                window.location.href = "notice.html";
+            } else {
+                window.location.href = "logintest.html";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <header>
+        <p>“Read in the name of your Lord who created.” <br>(Qur'an 96:1)</p>
+        <h1>THE FAST LEARNER'S SCHOOL</h1>
+    </header>
+
+    <marquee>"Education is the most powerful weapon which you can use to change the world."</marquee>
+
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#" onclick="checkLogin(event)">Notices</a></li>
+        </ul>
+    </nav>
+
+    <div class="about-container">
+        <div class="about-box">
+            <h2>About Our School</h2>
+            <p>The Fast Learner’s School was established in 2016 with the mission to provide quality education along with strong moral values. Since its establishment, the school has been delivering consistently good academic results and has maintained a disciplined and positive learning environment.</p>
+            <p>The institution performs its duties with dedication and responsibility and has always worked honestly to meet educational standards. The school continues to fulfill its responsibilities with commitment and aims to do so in the future as well.</p>
+            <p>The Fast Learner’s School is supported by a team of qualified and trustworthy teachers who guide students with care and sincerity. Through continuous effort and proper management, the school has earned a good reputation and is committed to further improvement in the coming years.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 The Fast Learner's School | All Rights Reserved
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - The Fast Learner's School</title>
+    <style>
+        /* Base Styles */
+        a { text-decoration: none; color: inherit; }
+        body { margin: 0; font-family: Arial, sans-serif; background-color: #f4f6f9; color: #333; }
+
+        /* Header & Nav Styles */
+        header { background-color: #2c3e50; color: white; padding: 25px 20px; text-align: center; }
+        header p { font-size: 18px; font-style: italic; margin-bottom: 10px; }
+        header h1 { margin: 0; font-size: 32px; }
+
+        marquee { background-color: #1abc9c; color: white; padding: 12px; font-size: 18px; font-weight: bold; display: block; }
+
+        nav { background-color: #2c3e50; padding: 15px 0; margin-top: -5px; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 40px; }
+        nav ul li { color: white; font-size: 18px; cursor: pointer; transition: transform 0.5s; }
+        nav ul li:hover { transform: scale(1.5); }
+
+        /* Registration Form Styles */
+        .register-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 75vh;
+            padding: 40px 0;
+        }
+
+        .register-box {
+            background-color: white;
+            width: 360px;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(36,36,36,0.8);
+            transition: transform 0.4s ease;
+        }
+
+        .register-box:hover { transform: scale(1.02); }
+
+        .register-box h2 {
+            background-color: #2c3e50;
+            color: white;
+            margin: -30px -30px 20px -30px;
+            padding: 12px;
+            border-radius: 6px 6px 0 0;
+            text-align: center;
+        }
+
+        .register-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            box-sizing: border-box; 
+        }
+
+        .register-box button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #1abc9c;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 0 6px rgba(36,36,36,0.5);
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .register-box button:hover { background-color: #16a085; }
+
+        .login-link { margin-top: 15px; font-size: 14px; text-align: center; }
+        .login-link a { color: #1abc9c; font-weight: bold; }
+        .login-link a:hover { text-decoration: underline; }
+
+        footer { background-color: #2c3e50; color: white; padding: 15px; text-align: center; }
+    </style>
+
+<script type="module">
+  // 1. We import directly from the web, so no local file is needed
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+  // 2. Your actual keys from your screenshot
+  const firebaseConfig = {
+    apiKey: "AIzaSyAyfri3st2O2CSiFVlKR_thtLyXxMk1mIc",
+    authDomain: "fast-learner-school.firebaseapp.com",
+    projectId: "fast-learner-school",
+    storageBucket: "fast-learner-school.firebasestorage.app",
+    messagingSenderId: "1020053585390",
+    appId: "1:1020053585390:web:24984984ec306213f8e2ff"
+  };
+
+  // 3. Initialize inside this page
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // 4. The Register Function
+  window.doRegister = async function(event) {
+    event.preventDefault();
+    
+    // Grabbing inputs: [1] is email, [3] is password based on your form
+    const inputs = event.target.querySelectorAll('input');
+    const email = inputs[1].value;
+    const password = inputs[3].value;
+
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      alert("SUCCESS! User registered in the cloud.");
+      window.location.href = "logintest.html";
+    } catch (error) {
+      alert("Firebase Error: " + error.message);
+    }
+  };
+</script>
+</head>
+<body>
+
+<header>
+    <p>“Read in the name of your Lord who created.” <br>(Qur'an 96:1)</p>
+    <h1>THE FAST LEARNER'S SCHOOL</h1>
+</header>
+
+<marquee>"Education is the most powerful weapon which you can use to change the world."</marquee>
+
+<nav>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#" onclick="checkLogin(event)">Notices</a></li>
+    </ul>
+</nav>
+
+<div class="register-container">
+    <div class="register-box">
+        <h2>Register</h2>
+        <form onsubmit="doRegister(event)">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="text" placeholder="Username" required>
+            <input type="password" placeholder="Password" required>
+            <input type="password" placeholder="Confirm Password" required>
+            <button type="submit">Create Account</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? 
+            <a href="logintest.html">Login</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2025 The Fast Learner's School | All Rights Reserved
+</footer>
+
+</body>
+</html>

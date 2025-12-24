@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notice Board - The Fast Learner's School</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; }
+        header { background-color: #2c3e50; color: white; padding: 20px; text-align: center; }
+        nav { background-color: #34495e; padding: 10px; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; cursor: pointer; }
+        
+        .board-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; }
+        
+        #addNoticeBtn { 
+            background-color: #1abc9c; color: white; border: none; 
+            padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; 
+        }
+
+        .notice-container { 
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 20px; padding: 20px 50px; 
+        }
+
+        .notice-card { 
+            background: white; padding: 20px; border-radius: 8px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative;
+            border-left: 8px solid #ccc; cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .notice-card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+
+        .priority-high { border-left-color: #e74c3c; }
+        .priority-medium { border-left-color: #f39c12; }
+        .priority-low { border-left-color: #2ecc71; }
+
+        .category-tag {
+            background: #ecf0f1; color: #7f8c8d; font-size: 11px;
+            padding: 3px 8px; border-radius: 10px; text-transform: uppercase;
+            font-weight: bold; display: inline-block; margin-bottom: 10px;
+        }
+
+        .notice-card h3 { margin: 0 0 10px 0; color: #2c3e50; }
+        
+        /* Fixed Line Clamp Warning */
+        .notice-card p { 
+            color: #555; 
+            line-height: 1.6; 
+            display: -webkit-box; 
+            -webkit-line-clamp: 3; 
+            line-clamp: 3; 
+            -webkit-box-orient: vertical; 
+            overflow: hidden; 
+        }
+        
+        .expiry-tag {
+            font-size: 12px; color: #e74c3c; font-weight: bold;
+            display: block; margin-top: 10px; border-top: 1px solid #eee; padding-top: 5px;
+        }
+
+        .delete-btn { 
+            background: #e74c3c; color: white; border: none; padding: 5px 10px; 
+            border-radius: 3px; cursor: pointer; margin-top: 10px;
+        }
+
+        /* Modals */
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); overflow-y: auto; }
+        .modal-content { background: white; margin: 5% auto; padding: 30px; width: 90%; max-width: 500px; border-radius: 8px; position: relative; }
+        .modal-content input, .modal-content textarea, .modal-content select, .modal-content label { width: 100%; margin: 5px 0; display: block; box-sizing: border-box; }
+        .modal-content input, .modal-content textarea, .modal-content select { padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        
+        .timetable-img { width: 100%; margin-top: 15px; border-radius: 5px; border: 1px solid #ddd; }
+        .close-x { float: right; font-size: 24px; font-weight: bold; cursor: pointer; color: #aaa; }
+        .close-x:hover { color: black; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>THE FAST LEARNER'S SCHOOL</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a onclick="doLogout()">Logout</a>
+</nav>
+
+<main>
+    <div class="board-header">
+        <h2>Digital Notice Board</h2>
+        <button id="addNoticeBtn" onclick="openModal('noticeModal')">+ Add New Notice</button>
+    </div>
+    <div id="noticeContainer" class="notice-container"></div>
+</main>
+
+<div id="noticeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-x" onclick="closeModal('noticeModal')">&times;</span>
+        <h3>Post New Notice</h3>
+        <input type="text" id="noticeTitle" placeholder="Notice Title">
+        
+        <label>Category:</label>
+        <select id="noticeCategory">
+            <option value="Academic">Academic</option>
+            <option value="Sports">Sports</option>
+            <option value="Events">Events</option>
+            <option value="General">General</option>
+        </select>
+
+        <label>Priority:</label>
+        <select id="noticePriority">
+            <option value="low">Low (Green)</option>
+            <option value="medium">Medium (Orange)</option>
+            <option value="high">High (Red)</option>
+        </select>
+
+        <textarea id="noticeText" rows="4" placeholder="Write notice details..."></textarea>
+        
+        <label>Upload Timetable (Optional):</label>
+        <input type="file" id="noticeImage" accept="image/*">
+
+        <label for="expiryDate">Set Expiration:</label>
+        <input type="date" id="expiryDate">
+        
+        <button onclick="saveNotice()" style="background:#2c3e50; color:white; width:100%; padding:10px; border:none; border-radius:4px; cursor:pointer; margin-top:15px;">Post to Board</button>
+    </div>
+</div>
+
+<div id="viewModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+        <span class="close-x" onclick="closeModal('viewModal')">&times;</span>
+        <div id="viewCategory" class="category-tag"></div>
+        <h2 id="viewTitle" style="margin-top: 5px; color: #2c3e50;"></h2>
+        <p id="viewText" style="white-space: pre-wrap; color: #444; line-height: 1.6;"></p>
+        <div id="imageContainer"></div>
+        <span id="viewExpiry" class="expiry-tag"></span>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAyfri3st2O2CSiFVlKR_thtLyXxMk1mIc",
+        authDomain: "fast-learner-school.firebaseapp.com",
+        projectId: "fast-learner-school",
+        storageBucket: "fast-learner-school.firebasestorage.app",
+        messagingSenderId: "1020053585390",
+        appId: "1:1020053585390:web:24984984ec306213f8e2ff"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    if (!sessionStorage.getItem('userToken')) {
+        alert("Access Denied! Please login first.");
+        window.location.href = "logintest.html";
+    }
+
+    const role = sessionStorage.getItem('userRole');
+
+    window.openModal = (id) => document.getElementById(id).style.display = 'block';
+    window.closeModal = (id) => document.getElementById(id).style.display = 'none';
+
+    window.doLogout = () => {
+        sessionStorage.clear();
+        window.location.href = "logintest.html";
+    };
+
+    const toBase64 = file => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+    });
+
+    window.saveNotice = async () => {
+        const title = document.getElementById('noticeTitle').value;
+        const category = document.getElementById('noticeCategory').value;
+        const priority = document.getElementById('noticePriority').value;
+        const text = document.getElementById('noticeText').value;
+        const expiry = document.getElementById('expiryDate').value;
+        const imageFile = document.getElementById('noticeImage').files[0];
+
+        let imageData = "";
+        if (imageFile) imageData = await toBase64(imageFile);
+
+        if (title && text && expiry) {
+            await addDoc(collection(db, "notices"), {
+                title, category, priority, text, expiryDate: expiry, 
+                image: imageData, timestamp: Date.now()
+            });
+            closeModal('noticeModal');
+            location.reload(); 
+        } else {
+            alert("Please fill in Title, Description, and Expiry Date.");
+        }
+    };
+
+    window.deleteNotice = async (e, id) => {
+        e.stopPropagation();
+        if (confirm("Delete this notice?")) {
+            await deleteDoc(doc(db, "notices", id));
+        }
+    };
+
+    window.viewDetails = (title, text, category, expiry, image) => {
+        document.getElementById('viewTitle').innerText = title;
+        document.getElementById('viewText').innerText = text;
+        document.getElementById('viewCategory').innerText = category;
+        document.getElementById('viewExpiry').innerText = "Expires on: " + expiry;
+        
+        const imgContainer = document.getElementById('imageContainer');
+        imgContainer.innerHTML = image ? `<img src="${image}" class="timetable-img">` : "";
+        
+        openModal('viewModal');
+    };
+
+    const q = query(collection(db, "notices"), orderBy("timestamp", "desc"));
+    onSnapshot(q, (snapshot) => {
+        const container = document.getElementById('noticeContainer');
+        container.innerHTML = "";
+        const today = new Date().toISOString().split('T')[0];
+        
+        snapshot.forEach((doc) => {
+            const data = doc.data();
+            const id = doc.id;
+
+            if (data.expiryDate < today) return; 
+            
+            const deleteHtml = (role === 'admin') ? `<button class="delete-btn" onclick="deleteNotice(event, '${id}')">Delete</button>` : "";
+            
+            const safeText = data.text.replace(/'/g, "\\'").replace(/\n/g, "\\n");
+            const safeTitle = data.title.replace(/'/g, "\\'");
+
+            container.innerHTML += `
+                <div class="notice-card priority-${data.priority}" onclick="viewDetails('${safeTitle}', '${safeText}', '${data.category}', '${data.expiryDate}', '${data.image || ''}')">
+                    <span class="category-tag">${data.category}</span>
+                    <h3>${data.title}</h3>
+                    <p>${data.text}</p>
+                    <span class="expiry-tag">Expires on: ${data.expiryDate}</span>
+                    ${deleteHtml}
+                </div>
+            `;
+        });
+
+        if (role === 'student') {
+            const btn = document.getElementById('addNoticeBtn');
+            if (btn) btn.style.display = 'none';
+        }
+    });
+</script>
+</body>
+</html>
